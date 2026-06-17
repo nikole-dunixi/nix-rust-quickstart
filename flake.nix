@@ -10,13 +10,9 @@
     url = "github:oxalica/rust-overlay";
     inputs.nixpkgs.follows = "nixpkgs";
   };
-  inputs.rusttoolchain-toml = {
-    url = "path:./rust-toolchain.toml";
-    flake = false;
-  };
 
   outputs =
-    { nixpkgs, flake-utils, rust-overlay, rusttoolchain-toml, ... }:
+    { nixpkgs, flake-utils, rust-overlay, ... }:
     flake-utils.lib.eachDefaultSystem (
       system:
       let
@@ -24,17 +20,32 @@
         pkgs = import nixpkgs {
           inherit system overlays;
         };
-        rustToolchain = pkgs.rust-bin.fromRustupToolchainFile rusttoolchain-toml;
+        rustToolchain = pkgs.rust-bin.selectLatestNightlyWith (toolchain: toolchain.default.override {
+          extensions = [
+            "cargo"
+            "clippy"
+            "llvm-tools"
+            "rustc"
+            "rustfmt"
+            "rust-src"
+            "rust-analyzer"
+          ];
+          targets = [
+            "arm-unknown-linux-gnueabihf"
+            "wasm32-wasip2"
+            "wasm32-unknown-unknown"
+          ];
+        });
       in
       {
         devShells.default = pkgs.mkShell {
           buildInputs = [
             pkgs.cargo-watch
+            pkgs.openssl
             pkgs.wasm-pack
             pkgs.wasm-bindgen-cli
             rustToolchain
           ];
-
 
           shellHook = ''
             echo "----"

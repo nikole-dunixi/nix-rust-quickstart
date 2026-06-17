@@ -41,7 +41,6 @@
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay",
-        "rusttoolchain-toml": "rusttoolchain-toml",
         "systems": "systems"
       }
     },
@@ -64,18 +63,6 @@
         "repo": "rust-overlay",
         "type": "github"
       }
-    },
-    "rusttoolchain-toml": {
-      "flake": false,
-      "locked": {
-        "path": "./rust-toolchain.toml",
-        "type": "path"
-      },
-      "original": {
-        "path": "./rust-toolchain.toml",
-        "type": "path"
-      },
-      "parent": []
     },
     "systems": {
       "locked": {
